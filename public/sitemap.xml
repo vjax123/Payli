@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://payli.se/automater/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://payli.se/branscher/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://payli.se/</loc><lastmod>2026-12-14</lastmod><priority>1.0</priority></url>
-  <url><loc>https://payli.se/integritetspolicy/</loc><lastmod>2026-12-14</lastmod><priority>0.3</priority></url>
-  <url><loc>https://payli.se/kontakt/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://payli.se/kortbetalning/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://payli.se/losningar/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://payli.se/om-oss/</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
-  <url><loc>https://payli.se/vanliga-fragor/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://payli.no/automater/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://payli.no/bransjer/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://payli.no/</loc><lastmod>2026-12-14</lastmod><priority>1.0</priority></url>
+  <url><loc>https://payli.no/kontakt/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://payli.no/kortbetaling/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://payli.no/losninger/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://payli.no/om-oss/</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
+  <url><loc>https://payli.no/personvern/</loc><lastmod>2026-12-14</lastmod><priority>0.3</priority></url>
+  <url><loc>https://payli.no/vanlige-sporsmal/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
 </urlset>

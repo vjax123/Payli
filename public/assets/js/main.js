@@ -42,9 +42,9 @@
   // Utan endpoint öppnas besökarens e-postprogram med ifyllt meddelande.
   const form = document.querySelector('[data-contact-form]');
   if (form) {
-    // Förifyll automat/upplägg från URL, t.ex. /kontakt/?automat=kaffeautomat
+    // Forhåndsutfyll automat/avtale fra URL, f.eks. /kontakt/?automat=kaffeautomat
     const params = new URLSearchParams(location.search);
-    for (const key of ['automat', 'upplagg']) {
+    for (const key of ['automat', 'avtale']) {
       const el = form.querySelector('#' + key);
       if (el && params.get(key)) el.value = params.get(key);
     }
@@ -57,7 +57,7 @@
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
       const data = new FormData(form);
-      if (data.get('webbplats')) return; // honeypot
+      if (data.get('nettsted')) return; // honeypot
       const endpoint = form.dataset.endpoint;
       const btn = form.querySelector('button[type="submit"]');
       if (endpoint) {
@@ -66,19 +66,19 @@
           const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
           if (!res.ok) throw new Error();
           form.reset();
-          setStatus('Tack! Vi har tagit emot din förfrågan och återkommer så snart vi kan.', true);
+          setStatus('Takk! Vi har mottatt forespørselen din og kommer tilbake til deg så snart vi kan.', true);
         } catch {
-          setStatus('Något gick fel. Försök igen eller mejla oss direkt.', false);
+          setStatus('Noe gikk galt. Prøv igjen eller send oss en e-post direkte.', false);
         } finally {
           btn.disabled = false;
         }
       } else {
         const to = form.dataset.mailto;
         const lines = [];
-        for (const [k, v] of data.entries()) if (k !== 'webbplats' && v) lines.push(`${k}: ${v}`);
-        const subject = encodeURIComponent('Offertförfrågan via payli.se');
+        for (const [k, v] of data.entries()) if (k !== 'nettsted' && v) lines.push(`${k}: ${v}`);
+        const subject = encodeURIComponent('Tilbudsforespørsel via payli.no');
         window.location.href = `mailto:${to}?subject=${subject}&body=${encodeURIComponent(lines.join('\n'))}`;
-        setStatus('Ditt e-postprogram öppnas med meddelandet ifyllt – skicka det så återkommer vi.', true);
+        setStatus('E-postprogrammet ditt åpnes med meldingen utfylt – send den, så kommer vi tilbake til deg.', true);
       }
     });
   }

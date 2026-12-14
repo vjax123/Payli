@@ -1,72 +1,72 @@
 <!--meta
 {
-  "title": "Kontakt & offert – automat med kortterminal | Payli",
-  "description": "Begär en kostnadsfri offert på snackautomat, dryckesautomat, kaffeautomat, matautomat eller smart kyl med inbyggd kortterminal. Vi återkommer oftast inom en arbetsdag.",
+  "title": "Kontakt & tilbud – automat med kortterminal | Payli",
+  "description": "Be om et gratis tilbud på snacksautomat, drikkeautomat, kaffeautomat, matautomat eller smart kjøleskap med innebygd kortterminal. Vi svarer som regel innen én arbeidsdag.",
   "path": "/kontakt/",
   "nav": "",
   "h1": "Kontakt",
-  "schema": { "@context": "https://schema.org", "@type": "ContactPage", "url": "https://payli.se/kontakt/", "about": { "@id": "https://payli.se/#organization" } }
+  "schema": { "@context": "https://schema.org", "@type": "ContactPage", "url": "https://payli.no/kontakt/", "about": { "@id": "https://payli.no/#organization" } }
 }
 -->
 <section class="page-hero">
   <div class="container">
-    <nav class="breadcrumbs" aria-label="Brödsmulor"><a href="/">Hem</a><span aria-hidden="true">/</span>Kontakt</nav>
-    <h1>Få en kostnadsfri offert</h1>
-    <p class="lead">Berätta kort om er plats och vad ni är intresserade av. Vi återkommer med ett förslag på automat, kortterminal och upplägg, oftast inom en arbetsdag.</p>
+    <nav class="breadcrumbs" aria-label="Brødsmuler"><a href="/">Hjem</a><span aria-hidden="true">/</span>Kontakt</nav>
+    <h1>Få et gratis tilbud</h1>
+    <p class="lead">Fortell kort om stedet og hva dere er interessert i. Vi kommer tilbake med forslag til automat, kortterminal og avtale, som regel innen én arbeidsdag.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container split" style="align-items:start">
     <div class="form-card reveal">
-      <!-- Sätt data-endpoint="https://..." för att skicka formuläret till en server/tjänst. Utan endpoint används mailto. -->
+      <!-- Sett data-endpoint="https://..." for å sende skjemaet til en server/tjeneste. Uten endpoint brukes mailto. -->
       <form data-contact-form data-endpoint="" data-mailto="{{email}}" novalidate>
         <div class="form-grid">
-          <div><label for="namn">Namn *</label><input id="namn" name="Namn" autocomplete="name" required></div>
-          <div><label for="foretag">Företag / förening</label><input id="foretag" name="Företag" autocomplete="organization"></div>
+          <div><label for="navn">Navn *</label><input id="navn" name="Navn" autocomplete="name" required></div>
+          <div><label for="firma">Bedrift / forening</label><input id="firma" name="Bedrift" autocomplete="organization"></div>
           <div><label for="epost">E-post *</label><input id="epost" name="E-post" type="email" autocomplete="email" required></div>
           <div><label for="telefon">Telefon</label><input id="telefon" name="Telefon" type="tel" autocomplete="tel"></div>
-          <div><label for="automat">Typ av automat</label>
+          <div><label for="automat">Type automat</label>
             <select id="automat" name="Automat">
-              <option value="">Vet inte än – hjälp mig välja</option>
-              <option value="snackautomat">Snackautomat</option>
-              <option value="dryckesautomat">Dryckesautomat</option>
+              <option value="">Vet ikke ennå – hjelp meg å velge</option>
+              <option value="snacksautomat">Snacksautomat</option>
+              <option value="drikkeautomat">Drikkeautomat</option>
               <option value="kombiautomat">Kombiautomat</option>
               <option value="kaffeautomat">Kaffeautomat</option>
               <option value="matautomat">Matautomat</option>
-              <option value="smart-kyl">Smart kyl</option>
-              <option value="eftermontering">Kortterminal till befintlig automat</option>
+              <option value="smart-kjoleskap">Smart kjøleskap</option>
+              <option value="ettermontering">Kortterminal til eksisterende automat</option>
             </select>
           </div>
-          <div><label for="upplagg">Upplägg</label>
-            <select id="upplagg" name="Upplägg">
-              <option value="">Vet inte än</option>
-              <option value="kop">Köpa</option>
-              <option value="hyra">Hyra</option>
-              <option value="gratis-placering">Gratis placering</option>
+          <div><label for="avtale">Avtale</label>
+            <select id="avtale" name="Avtale">
+              <option value="">Vet ikke ennå</option>
+              <option value="kjop">Kjøp</option>
+              <option value="leie">Leie</option>
+              <option value="gratis-plassering">Gratis plassering</option>
             </select>
           </div>
-          <div><label for="ort">Ort</label><input id="ort" name="Ort" autocomplete="address-level2"></div>
-          <div><label for="besokare">Antal personer på platsen / dag</label>
-            <select id="besokare" name="Besökare per dag">
-              <option value="">Välj</option><option>Under 30</option><option>30–100</option><option>100–300</option><option>Över 300</option>
+          <div><label for="sted">Sted</label><input id="sted" name="Sted" autocomplete="address-level2"></div>
+          <div><label for="besokende">Antall personer på stedet / dag</label>
+            <select id="besokende" name="Besøkende per dag">
+              <option value="">Velg</option><option>Under 30</option><option>30–100</option><option>100–300</option><option>Over 300</option>
             </select>
           </div>
-          <div class="full"><label for="meddelande">Meddelande</label><textarea id="meddelande" name="Meddelande" placeholder="Berätta gärna om platsen, önskat sortiment eller frågor om kortbetalning."></textarea></div>
-          <div class="full" style="position:absolute;left:-9999px" aria-hidden="true"><label for="webbplats">Lämna tomt</label><input id="webbplats" name="webbplats" tabindex="-1" autocomplete="off"></div>
-          <div class="full"><label class="checkbox"><input type="checkbox" name="Samtycke" value="Ja" required> Jag godkänner att Payli behandlar mina uppgifter för att besvara förfrågan enligt <a href="/integritetspolicy/">integritetspolicyn</a>.</label></div>
-          <div class="full"><button class="btn btn-primary btn-lg" type="submit">Skicka förfrågan</button></div>
+          <div class="full"><label for="melding">Melding</label><textarea id="melding" name="Melding" placeholder="Fortell gjerne om stedet, ønsket vareutvalg eller spørsmål om kortbetaling."></textarea></div>
+          <div class="full" style="position:absolute;left:-9999px" aria-hidden="true"><label for="nettsted">La stå tomt</label><input id="nettsted" name="nettsted" tabindex="-1" autocomplete="off"></div>
+          <div class="full"><label class="checkbox"><input type="checkbox" name="Samtykke" value="Ja" required> <span>Jeg godtar at Payli behandler opplysningene mine for å besvare henvendelsen i tråd med <a href="/personvern/">personvernerklæringen</a>.</span></label></div>
+          <div class="full"><button class="btn btn-accent btn-lg" type="submit">Send forespørsel</button></div>
         </div>
         <div class="form-status" role="status" aria-live="polite"></div>
       </form>
     </div>
     <div class="reveal">
-      <h2>Kontakta oss direkt</h2>
+      <h2>Kontakt oss direkte</h2>
       <ul class="contact-list">
-        <li><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div><div><strong>Telefon</strong><a href="tel:{{phoneHref}}">{{phone}}</a><br><span class="muted small">Vardagar 08–17</span></div></li>
-        <li><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg></div><div><strong>E-post</strong><a href="mailto:{{email}}">{{email}}</a><br><span class="muted small">Svar oftast inom en arbetsdag</span></div></li>
-        <li><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><strong>Område</strong>Leverans, installation och service i hela Sverige</div></li>
-        <li><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><div><strong>Befintlig kund – support</strong>Ange automatens ID när du kontaktar oss, så hjälper vi dig snabbare.</div></li>
+        <li><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div><div><strong>Telefon</strong><a href="tel:{{phoneHref}}">{{phone}}</a><br><span class="muted small">Hverdager 08–16</span></div></li>
+        <li><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg></div><div><strong>E-post</strong><a href="mailto:{{email}}">{{email}}</a><br><span class="muted small">Svar som regel innen én arbeidsdag</span></div></li>
+        <li><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><strong>Område</strong>Levering, installasjon og service i hele Norge</div></li>
+        <li><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><div><strong>Eksisterende kunde – support</strong>Oppgi automatens ID når du kontakter oss, så hjelper vi deg raskere.</div></li>
       </ul>
     </div>
   </div>

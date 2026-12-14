@@ -1,50 +1,46 @@
-# Payli – webbplats
+# Payli – nettsted (payli.no)
 
-Statisk, SEO-optimerad webbplats för Payli (varuautomater med inbyggd kortterminal).
+Statisk, SEO-optimalisert nettsted på norsk (bokmål) for Payli – salgsautomater med innebygd kortterminal.
 
 ## Struktur
 
 ```
-src/pages/      Sidornas innehåll (ett meta-block + HTML per sida)
-src/partials/   Gemensam header och footer
-public/         Färdigbyggd sajt – detta är det som publiceras
-  assets/css    Stilmall
-  assets/js     Meny, animationer, kontaktformulär
-  assets/img    Logotyp, illustrationer, OG-bild
-build.js        Bygger public/ från src/ + sitemap.xml och robots.txt
+src/pages/      Innholdet på hver side (meta-blokk + HTML)
+src/partials/   Felles header og footer
+public/         Ferdig bygget nettsted – dette publiseres
+  assets/css    Stilark (Payli-profil: oransje #F75734 → blå #4E60F3, mørk #121116)
+  assets/js     Meny, animasjoner, kontaktskjema
+  assets/img    Logo (logo.svg, logo-hvit.svg, ikon.svg), illustrasjoner, OG-bilde
+build.js        Bygger public/ fra src/ + sitemap.xml og robots.txt
 ```
 
-## Bygga
+## Bygge
 
 ```bash
 node build.js
 ```
 
-Inga beroenden behövs, bara Node.js. Ladda upp innehållet i `public/` till valfritt webbhotell
-(Netlify, Vercel, Cloudflare Pages, Loopia, One.com …). Sidorna har snygga URL:er
-(`/automater/`, `/kortbetalning/` osv.) och en `404.html`.
+Ingen avhengigheter, bare Node.js. Last opp innholdet i `public/` til et hvilket som helst webhotell.
 
-## Sidor
+## Sider
 
-| URL | Innehåll |
+| URL | Innhold |
 |---|---|
-| `/` | Startsida |
-| `/automater/` | Snack-, dryckes-, kombi-, kaffe-, matautomat och smart kyl samt jämförelse och guide |
-| `/kortbetalning/` | Kortterminalen: kontaktlöst, chip & PIN, SCA/PSD2, säkerhet, specifikation och FAQ |
-| `/losningar/` | Köp, hyra och gratis placering |
-| `/branscher/` | Arbetsplatser, gym, skolor, hotell, vård, BRF, föreningar och publika miljöer |
+| `/` | Forside |
+| `/automater/` | Snacks-, drikke-, kombi-, kaffe-, matautomat og smart kjøleskap, sammenligning og guide |
+| `/kortbetaling/` | Kortterminalen: kontaktløst, chip & PIN, SCA/PSD2, sikkerhet, spesifikasjon, FAQ |
+| `/losninger/` | Kjøp, leie og gratis plassering |
+| `/bransjer/` | Arbeidsplasser, treningssentre, skoler, hotell, helse, eiendom, idrettslag, offentlige steder |
 | `/om-oss/` | Om Payli |
-| `/vanliga-fragor/` | FAQ (genererar FAQPage-schema automatiskt) |
-| `/kontakt/` | Offertformulär |
-| `/integritetspolicy/` | GDPR och cookies |
+| `/vanlige-sporsmal/` | FAQ (genererer FAQPage-schema automatisk) |
+| `/kontakt/` | Tilbudsskjema |
+| `/personvern/` | Personvern og informasjonskapsler |
 
-## Att fylla i / byta ut innan lansering
+## Før lansering
 
-- **Telefon och e-post:** i `build.js` (`SITE.phone`, `SITE.phoneHref`, `SITE.email`) – nu platshållare.
-- **Domän:** `SITE.url` i `build.js` (används i canonical, sitemap och schema).
-- **Kontaktformulär:** sätt `data-endpoint` i `src/pages/kontakt.html` till en formulärtjänst
-  (t.ex. Formspree) eller ett eget API. Utan endpoint öppnas besökarens e-postprogram (mailto).
-- **Om oss:** komplettera med företagets egen historia, org.nr och adress.
-- **Kortterminal:** sajten nämner medvetet inte något varumärke på terminalen.
-  Kontrollera att beskrivna funktioner (betalsätt, certifieringar, 4G, MDB) stämmer med den valda leverantören.
-- **Bilder:** illustrationerna är SVG-platshållare; byt gärna mot riktiga produktfoton.
+- **Kontaktinfo** ligger i `build.js` (`SITE`): 920 91 926, hei@payli.no.
+- **Kontaktskjema:** sett `data-endpoint` i `src/pages/kontakt.html` til en skjematjeneste eller et eget API.
+  Uten endpoint åpnes besøkendes e-postprogram (mailto).
+- **Kortterminal:** siden nevner bevisst ikke merket på terminalen. Kontroller at beskrevne funksjoner
+  (betalingsmåter, sertifiseringer, 4G, MDB) stemmer med valgt leverandør.
+- **Om oss:** suppler med historikk, org.nr. og adresse.

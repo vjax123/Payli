@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Payli – enkel statisk sidbyggare.
+ * Payli – enkel statisk sidebygger.
  *
  * Varje fil i src/pages börjar med ett meta-block:
  *   <!--meta
@@ -16,12 +16,12 @@ const fs = require('fs');
 const path = require('path');
 
 const SITE = {
-  url: 'https://payli.se', // ändra vid behov
+  url: 'https://payli.no',
   name: 'Payli',
-  locale: 'sv_SE',
-  phone: '+46 (0)10-000 00 00', // PLATSHÅLLARE
-  phoneHref: '+46100000000', // PLATSHÅLLARE
-  email: 'info@payli.se', // PLATSHÅLLARE
+  locale: 'nb_NO',
+  phone: '920 91 926',
+  phoneHref: '+4792091926',
+  email: 'hei@payli.no',
 };
 
 const root = __dirname;
@@ -49,9 +49,9 @@ const orgSchema = {
   logo: SITE.url + '/assets/img/logo.svg',
   email: SITE.email,
   telephone: SITE.phone,
-  areaServed: { '@type': 'Country', name: 'Sverige' },
+  areaServed: { '@type': 'Country', name: 'Norge' },
   description:
-    'Payli levererar moderna varuautomater med inbyggd kortterminal till företag, föreningar och fastigheter i hela Sverige.',
+    'Payli leverer moderne salgsautomater med innebygd kortterminal til bedrifter, foreninger og eiendommer i hele Norge.',
 };
 
 const websiteSchema = {
@@ -60,7 +60,7 @@ const websiteSchema = {
   '@id': SITE.url + '/#website',
   url: SITE.url + '/',
   name: SITE.name,
-  inLanguage: 'sv-SE',
+  inLanguage: 'nb-NO',
   publisher: { '@id': SITE.url + '/#organization' },
 };
 
@@ -75,7 +75,7 @@ for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html')).s
   pages.push({ file, meta, body });
 }
 
-const navKeys = ['automater', 'kortbetalning', 'losningar', 'branscher', 'om-oss', 'faq'];
+const navKeys = ['automater', 'kortbetaling', 'losninger', 'bransjer', 'om-oss', 'faq'];
 
 for (const { meta, body } of pages) {
   const canonical = SITE.url + meta.path;
@@ -84,7 +84,7 @@ for (const { meta, body } of pages) {
 
   // Brödsmulor för undersidor
   if (meta.path !== '/' && meta.breadcrumb !== false) {
-    const crumbs = [{ name: 'Hem', path: '/' }, ...(meta.crumbs || []), { name: meta.h1 || meta.title, path: meta.path }];
+    const crumbs = [{ name: 'Hjem', path: '/' }, ...(meta.crumbs || []), { name: meta.h1 || meta.title, path: meta.path }];
     schemas.push({
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -117,7 +117,7 @@ for (const { meta, body } of pages) {
   for (const k of navKeys) navVars['nav_' + k.replace('-', '_')] = meta.nav === k ? ' aria-current="page"' : '';
 
   const head = `<!DOCTYPE html>
-<html lang="sv">
+<html lang="nb">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -125,7 +125,7 @@ for (const { meta, body } of pages) {
 <meta name="description" content="${esc(meta.description)}">
 <link rel="canonical" href="${canonical}">
 ${meta.noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
-<meta name="theme-color" content="#0b1530">
+<meta name="theme-color" content="#121116">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="${SITE.locale}">
 <meta property="og:site_name" content="${SITE.name}">
@@ -135,9 +135,10 @@ ${meta.noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name=
 <meta property="og:image" content="${SITE.url}/assets/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/styles.css">
 ${schemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n')}
 </head>
