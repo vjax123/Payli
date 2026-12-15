@@ -17,7 +17,10 @@
     <xhtml:link rel="alternate" hreflang="nb" href="https://payli.no/kortbetaling/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://payli.no/en/card-payment/"/>
   </url>
-  <url><loc>https://payli.no/losninger/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://payli.no/losninger/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://payli.no/losninger/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://payli.no/en/solutions/"/>
+  </url>
   <url><loc>https://payli.no/om-oss/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="nb" href="https://payli.no/om-oss/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://payli.no/en/about/"/>
@@ -49,6 +52,10 @@
   <url><loc>https://payli.no/en/card-payment/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://payli.no/en/card-payment/"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://payli.no/kortbetaling/"/>
+  </url>
+  <url><loc>https://payli.no/en/solutions/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://payli.no/en/solutions/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://payli.no/losninger/"/>
   </url>
   <url><loc>https://payli.no/en/about/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://payli.no/en/about/"/>
