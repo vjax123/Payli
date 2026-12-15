@@ -394,3 +394,46 @@ img.photo { width: 100%; height: auto; border-radius: 24px; box-shadow: var(--sh
 
 .product-card:hover { border-color: var(--brand); box-shadow: 0 18px 40px rgba(247,87,52,.14); }
 .toc li a span, .toc li a { overflow-wrap: anywhere; hyphens: auto; } .toc li { min-width: 0; }
+
+/* Forside: salgsautomat vs smart kjøleskap */
+.vs-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0; align-items: stretch; }
+.vs-card { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+.vs-card .btn { align-self: flex-start; margin-top: auto; }
+.vs-top { display: grid; grid-template-columns: 120px 1fr; gap: 22px; align-items: center; }
+.vs-top img { height: 200px; width: auto; max-width: 120px; object-fit: contain; margin: 0 auto; }
+.vs-top h3 { font-size: 1.4rem; margin: 8px 0 6px; }
+.vs-top p { margin: 0 0 12px; color: var(--muted); }
+.basket { display: inline-flex; align-items: baseline; gap: 8px; background: var(--bg-soft); border-radius: 12px; padding: 8px 14px; }
+.basket strong { font-family: var(--font-head); font-size: 1.25rem; color: var(--ink); }
+.basket span { font-size: .85rem; color: var(--muted); }
+.vs-card h4 { margin: 4px 0 0; font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.sell-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.sell-chips li { background: var(--bg-soft); border-radius: 999px; padding: 6px 12px; font-size: .86rem; font-weight: 600; color: var(--ink); }
+.vs-card .check-list { margin: 0; }
+.vs-hl { background: var(--ink); border: 2px solid var(--brand); color: #d9d8e4; box-shadow: 0 30px 60px rgba(247,87,52,.18); }
+.vs-hl h3 { color: #fff; }
+.vs-hl .vs-top p, .vs-hl h4 { color: #a9a8b8; }
+.vs-hl .check-list li { color: #e3e2ec; }
+.vs-hl .check-list strong { color: #fff; }
+.vs-hl .basket { background: var(--brand); }
+.vs-hl .basket strong, .vs-hl .basket span { color: #fff; }
+.vs-hl .sell-chips li { background: rgba(247,87,52,.16); color: #ffd9cf; }
+.vs-ribbon { position: absolute; top: -14px; right: 24px; background: var(--brand); color: #fff; font-weight: 800; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; }
+.vs-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.vs-stats div { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 12px; text-align: center; }
+.vs-stats strong { display: block; color: var(--brand); font-family: var(--font-head); font-size: 1.05rem; }
+.vs-stats span { font-size: .8rem; color: #a9a8b8; }
+.vs-badge { align-self: center; width: 56px; height: 56px; margin: 0 -14px; z-index: 2; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 800; display: grid; place-items: center; box-shadow: 0 0 0 6px var(--bg-soft); }
+.vs-tip { margin-top: 28px; }
+@media (max-width: 1020px) {
+  .vs-grid { grid-template-columns: 1fr; }
+  .vs-badge { margin: -14px auto; }
+}
+@media (max-width: 680px) {
+  .vs-card { padding: 22px; }
+  .vs-top { grid-template-columns: 84px 1fr; gap: 14px; }
+  .vs-top img { height: 150px; max-width: 84px; }
+  .vs-stats { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .vs-stats strong { font-size: .9rem; }
+}
+@media (max-width: 1020px) { .vs-badge { margin: 14px auto 22px; box-shadow: none; } }
