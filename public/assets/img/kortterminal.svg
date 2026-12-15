@@ -2,7 +2,7 @@
 <circle cx="180" cy="180" r="170" fill="#fff1ec"/>
 <rect x="105" y="40" width="150" height="250" rx="22" fill="#121116"/>
 <rect x="122" y="60" width="116" height="80" rx="10" fill="#f75734"/>
-<text x="180" y="94" text-anchor="middle" font-family="Inter,Arial" font-weight="800" font-size="22" fill="#fff">25,00 kr</text>
+<text x="180" y="94" text-anchor="middle" font-family="Inter,Arial" font-weight="800" font-size="22" fill="#fff">Betal her</text>
 <text x="180" y="120" text-anchor="middle" font-family="Inter,Arial" font-weight="600" font-size="10" fill="#fff1ec">Hold kortet mot leseren</text>
 <rect x="128" y="156" width="28" height="20" rx="5" fill="#3d3c48"/><rect x="166" y="156" width="28" height="20" rx="5" fill="#3d3c48"/><rect x="204" y="156" width="28" height="20" rx="5" fill="#3d3c48"/><rect x="128" y="184" width="28" height="20" rx="5" fill="#3d3c48"/><rect x="166" y="184" width="28" height="20" rx="5" fill="#3d3c48"/><rect x="204" y="184" width="28" height="20" rx="5" fill="#3d3c48"/><rect x="128" y="212" width="28" height="20" rx="5" fill="#3d3c48"/><rect x="166" y="212" width="28" height="20" rx="5" fill="#3d3c48"/><rect x="204" y="212" width="28" height="20" rx="5" fill="#3d3c48"/><rect x="128" y="240" width="28" height="20" rx="5" fill="#ef476f"/><rect x="166" y="240" width="28" height="20" rx="5" fill="#3d3c48"/><rect x="204" y="240" width="28" height="20" rx="5" fill="#06d6a0"/>
 <text x="180" y="276" text-anchor="middle" font-family="Inter,Arial" font-weight="700" font-size="11" fill="#a9a8b8">PIN · CHIP · NFC</text>
