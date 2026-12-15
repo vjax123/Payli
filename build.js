@@ -61,6 +61,12 @@ const ALT = {
   '/personvern/': '/en/privacy/',
   '/vanlige-sporsmal/': '/en/faq/',
 };
+// Cache-busting: filens innholdshash legges til som ?v=… så nettleseren alltid henter ny CSS/JS
+const crypto = require('crypto');
+const ver = (rel) => crypto.createHash('md5').update(fs.readFileSync(path.join(outDir, rel))).digest('hex').slice(0, 8);
+const CSS_V = ver('assets/css/styles.css');
+const JS_V = ver('assets/js/main.js');
+
 const ALT_REV = Object.fromEntries(Object.entries(ALT).map(([a, b]) => [b, a]));
 
 const esc = (s) =>
@@ -184,7 +190,7 @@ ${alt ? `<meta property="og:locale:alternate" content="${lang === 'nb' ? 'en_GB'
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/styles.css">
+<link rel="stylesheet" href="/assets/css/styles.css?v=${CSS_V}">
 ${schemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n')}
 </head>
 <body>
@@ -197,7 +203,7 @@ ${schemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</s
     fill(L.header, vars) +
     `<main id="innehall">\n${fill(body, vars)}\n</main>\n` +
     fill(L.footer, vars) +
-    `<script src="/assets/js/main.js" defer></script>\n</body>\n</html>\n`;
+    `<script src="/assets/js/main.js?v=${JS_V}" defer></script>\n</body>\n</html>\n`;
 
   const target =
     meta.output ? path.join(outDir, meta.output) : path.join(outDir, meta.path, 'index.html');
