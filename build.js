@@ -30,8 +30,38 @@ const partialsDir = path.join(root, 'src/partials');
 const outDir = path.join(root, 'public');
 
 const read = (p) => fs.readFileSync(p, 'utf8');
-const header = read(path.join(partialsDir, 'header.html'));
-const footer = read(path.join(partialsDir, 'footer.html'));
+// Språk: norsk (standard) og engelsk under /en/
+const LANGS = {
+  nb: {
+    dir: pagesDir, htmlLang: 'nb', locale: 'nb_NO', inLanguage: 'nb-NO', home: 'Hjem', homePath: '/',
+    header: read(path.join(partialsDir, 'header.html')),
+    footer: read(path.join(partialsDir, 'footer.html')),
+    orgDescription: 'Payli leverer moderne salgsautomater og smarte kjøleskap med innebygd kortterminal til bedrifter, foreninger og eiendommer i hele Norge.',
+    country: 'Norge',
+  },
+  en: {
+    dir: path.join(pagesDir, 'en'), htmlLang: 'en', locale: 'en_GB', inLanguage: 'en', home: 'Home', homePath: '/en/',
+    header: read(path.join(partialsDir, 'header.en.html')),
+    footer: read(path.join(partialsDir, 'footer.en.html')),
+    orgDescription: 'Payli supplies modern vending machines and smart fridges with built-in card terminals to businesses, clubs and properties throughout Norway.',
+    country: 'Norway',
+  },
+};
+
+// Norsk sti → engelsk sti (brukes til hreflang og språkvelger)
+const ALT = {
+  '/': '/en/',
+  '/automater/': '/en/vending-machines/',
+  '/kortbetaling/': '/en/card-payment/',
+  '/losninger/': '/en/solutions/',
+  '/smart-kjoleskap/': '/en/smart-fridges/',
+  '/bransjer/': '/en/industries/',
+  '/om-oss/': '/en/about/',
+  '/kontakt/': '/en/contact/',
+  '/personvern/': '/en/privacy/',
+  '/vanlige-sporsmal/': '/en/faq/',
+};
+const ALT_REV = Object.fromEntries(Object.entries(ALT).map(([a, b]) => [b, a]));
 
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -40,7 +70,7 @@ function fill(tpl, vars) {
   return tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => (k in vars ? vars[k] : ''));
 }
 
-const orgSchema = {
+const makeOrg = (L) => ({
   '@context': 'https://schema.org',
   '@type': 'Organization',
   '@id': SITE.url + '/#organization',
@@ -49,42 +79,56 @@ const orgSchema = {
   logo: SITE.url + '/assets/img/logo.svg',
   email: SITE.email,
   telephone: SITE.phone,
-  areaServed: { '@type': 'Country', name: 'Norge' },
-  description:
-    'Payli leverer moderne salgsautomater med innebygd kortterminal til bedrifter, foreninger og eiendommer i hele Norge.',
-};
+  areaServed: { '@type': 'Country', name: L.country },
+  description: L.orgDescription,
+});
 
-const websiteSchema = {
+const makeWebsite = (L) => ({
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   '@id': SITE.url + '/#website',
   url: SITE.url + '/',
   name: SITE.name,
-  inLanguage: 'nb-NO',
+  inLanguage: L.inLanguage,
   publisher: { '@id': SITE.url + '/#organization' },
-};
+});
 
 const pages = [];
 
-for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html')).sort()) {
-  const raw = read(path.join(pagesDir, file));
-  const m = raw.match(/^<!--meta\s*([\s\S]*?)-->\s*/);
-  if (!m) throw new Error(`Saknar meta-block: ${file}`);
-  const meta = JSON.parse(m[1]);
-  const body = raw.slice(m[0].length);
-  pages.push({ file, meta, body });
+for (const [lang, L] of Object.entries(LANGS)) {
+  if (!fs.existsSync(L.dir)) continue;
+  for (const file of fs.readdirSync(L.dir).filter((f) => f.endsWith('.html')).sort()) {
+    const raw = read(path.join(L.dir, file));
+    const m = raw.match(/^<!--meta\s*([\s\S]*?)-->\s*/);
+    if (!m) throw new Error(`Saknar meta-block: ${lang}/${file}`);
+    const meta = JSON.parse(m[1]);
+    const body = raw.slice(m[0].length);
+    pages.push({ file, lang, meta, body });
+  }
 }
+const builtPaths = new Set(pages.map((p) => p.meta.path));
+const altOf = (lang, p) => {
+  const a = lang === 'nb' ? ALT[p] : ALT_REV[p];
+  return a && builtPaths.has(a) ? a : null;
+};
 
-const navKeys = ['automater', 'kortbetaling', 'losninger', 'bransjer', 'om-oss', 'faq'];
+const navKeys = ['automater', 'kortbetaling', 'losninger', 'smart-kjoleskap', 'bransjer', 'om-oss', 'faq'];
 
-for (const { meta, body } of pages) {
+for (const { lang, meta, body } of pages) {
+  const L = LANGS[lang];
   const canonical = SITE.url + meta.path;
-  const schemas = [orgSchema];
-  if (meta.path === '/') schemas.push(websiteSchema);
+  const schemas = [makeOrg(L)];
+  if (meta.path === L.homePath) schemas.push(makeWebsite(L));
+  const alt = altOf(lang, meta.path);
+  const nbPath = lang === 'nb' ? meta.path : alt;
+  const enPath = lang === 'en' ? meta.path : alt;
+  const hreflang = alt
+    ? `<link rel="alternate" hreflang="nb" href="${SITE.url}${nbPath}">\n<link rel="alternate" hreflang="en" href="${SITE.url}${enPath}">\n<link rel="alternate" hreflang="x-default" href="${SITE.url}${nbPath}">\n`
+    : '';
 
   // Brödsmulor för undersidor
-  if (meta.path !== '/' && meta.breadcrumb !== false) {
-    const crumbs = [{ name: 'Hjem', path: '/' }, ...(meta.crumbs || []), { name: meta.h1 || meta.title, path: meta.path }];
+  if (meta.path !== L.homePath && meta.breadcrumb !== false) {
+    const crumbs = [{ name: L.home, path: L.homePath }, ...(meta.crumbs || []), { name: meta.h1 || meta.title, path: meta.path }];
     schemas.push({
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -117,7 +161,7 @@ for (const { meta, body } of pages) {
   for (const k of navKeys) navVars['nav_' + k.replace('-', '_')] = meta.nav === k ? ' aria-current="page"' : '';
 
   const head = `<!DOCTYPE html>
-<html lang="nb">
+<html lang="${L.htmlLang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -127,7 +171,8 @@ for (const { meta, body } of pages) {
 ${meta.noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
 <meta name="theme-color" content="#121116">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="${SITE.locale}">
+<meta property="og:locale" content="${L.locale}">
+${alt ? `<meta property="og:locale:alternate" content="${lang === 'nb' ? 'en_GB' : 'nb_NO'}">\n` : ''}${hreflang}
 <meta property="og:site_name" content="${SITE.name}">
 <meta property="og:title" content="${esc(meta.ogTitle || meta.title)}">
 <meta property="og:description" content="${esc(meta.description)}">
@@ -145,12 +190,13 @@ ${schemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</s
 <body>
 `;
 
-  const vars = { ...SITE, year: String(new Date().getFullYear()), ...navVars };
+  const altUrl = alt || (lang === 'nb' ? '/en/' : '/');
+  const vars = { ...SITE, year: String(new Date().getFullYear()), ...navVars, alt_url: altUrl };
   const html =
     head +
-    fill(header, vars) +
+    fill(L.header, vars) +
     `<main id="innehall">\n${fill(body, vars)}\n</main>\n` +
-    fill(footer, vars) +
+    fill(L.footer, vars) +
     `<script src="/assets/js/main.js" defer></script>\n</body>\n</html>\n`;
 
   const target =
@@ -163,15 +209,18 @@ ${schemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</s
 // sitemap.xml
 const today = new Date().toISOString().slice(0, 10);
 const sitemap =
-  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
   pages
     .filter((p) => !p.meta.noindex)
-    .map(
-      (p) =>
-        `  <url><loc>${SITE.url}${p.meta.path}</loc><lastmod>${today}</lastmod><priority>${
-          p.meta.priority || (p.meta.path === '/' ? '1.0' : '0.8')
-        }</priority></url>`
-    )
+    .map((p) => {
+      const alt = altOf(p.lang, p.meta.path);
+      const links = alt
+        ? `\n    <xhtml:link rel="alternate" hreflang="${p.lang}" href="${SITE.url}${p.meta.path}"/>\n    <xhtml:link rel="alternate" hreflang="${p.lang === 'nb' ? 'en' : 'nb'}" href="${SITE.url}${alt}"/>\n  `
+        : '';
+      return `  <url><loc>${SITE.url}${p.meta.path}</loc><lastmod>${today}</lastmod><priority>${
+        p.meta.priority || (p.meta.path === '/' ? '1.0' : p.lang === 'en' ? '0.6' : '0.8')
+      }</priority>${links}</url>`;
+    })
     .join('\n') +
   '\n</urlset>\n';
 fs.writeFileSync(path.join(outDir, 'sitemap.xml'), sitemap);

@@ -1,0 +1,75 @@
+<!--meta
+{
+  "title": "Contact & quote – vending machine with card reader | Payli",
+  "description": "Request a free quote for a snack, drinks, coffee or food vending machine or a smart fridge with built-in card reader. We usually reply within one working day.",
+  "path": "/en/contact/",
+  "nav": "",
+  "h1": "Contact",
+  "schema": { "@context": "https://schema.org", "@type": "ContactPage", "url": "https://payli.no/en/contact/", "about": { "@id": "https://payli.no/#organization" } }
+}
+-->
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="/en/">Home</a><span aria-hidden="true">/</span>Contact</nav>
+    <h1>Get a free quote</h1>
+    <p class="lead">Tell us briefly about your location and what you are interested in. We will get back to you with a suggested machine, card reader and agreement, usually within one working day.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split" style="align-items:start">
+    <div class="form-card reveal">
+      <!-- Set data-endpoint="https://..." to send the form to a server/service. Without an endpoint, mailto is used. -->
+      <form data-contact-form data-endpoint="" data-mailto="{{email}}" novalidate>
+        <div class="form-grid">
+          <div><label for="navn">Name *</label><input id="navn" name="Navn" autocomplete="name" required></div>
+          <div><label for="firma">Company / organisation</label><input id="firma" name="Bedrift" autocomplete="organization"></div>
+          <div><label for="epost">Email *</label><input id="epost" name="E-post" type="email" autocomplete="email" required></div>
+          <div><label for="telefon">Phone</label><input id="telefon" name="Telefon" type="tel" autocomplete="tel"></div>
+          <div><label for="automat">Type of machine</label>
+            <select id="automat" name="Automat">
+              <option value="">Not sure yet – help me choose</option>
+              <option value="cashback">Cashback (best seller)</option>
+              <option value="snacks-drikke">Snack and drinks machine</option>
+              <option value="heisautomat">Lift vending machine</option>
+              <option value="kaffeautomat">Coffee machine</option>
+              <option value="kombiautomat">Combi (coffee and snacks)</option>
+              <option value="matautomat">Food vending machine</option>
+              <option value="utendors">Outdoor vending machine</option>
+              <option value="smart-kjoleskap">Smart fridge</option>
+              <option value="ettermontering">Card reader for an existing machine</option>
+            </select>
+          </div>
+          <div><label for="avtale">Agreement</label>
+            <select id="avtale" name="Avtale">
+              <option value="">Not sure yet</option>
+              <option value="kjop">Buy</option>
+              <option value="leie">Rent</option>
+              <option value="partnerdrift">Partner operation</option>
+            </select>
+          </div>
+          <div><label for="sted">Location</label><input id="sted" name="Sted" autocomplete="address-level2"></div>
+          <div><label for="besokende">Number of people on site / day</label>
+            <select id="besokende" name="Besøkende per dag">
+              <option value="">Select</option><option>Under 30</option><option>30–100</option><option>100–300</option><option>Over 300</option>
+            </select>
+          </div>
+          <div class="full"><label for="melding">Message</label><textarea id="melding" name="Melding" placeholder="Feel free to tell us about the location, the products you would like to offer or any questions about card payment."></textarea></div>
+          <div class="full" style="position:absolute;left:-9999px" aria-hidden="true"><label for="nettsted">Leave blank</label><input id="nettsted" name="nettsted" tabindex="-1" autocomplete="off"></div>
+          <div class="full"><label class="checkbox"><input type="checkbox" name="Samtykke" value="Ja" required> <span>I agree that Payli may process my details to respond to my enquiry in accordance with the <a href="/en/privacy/">privacy policy</a>.</span></label></div>
+          <div class="full"><button class="btn btn-accent btn-lg" type="submit">Send request</button></div>
+        </div>
+        <div class="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+    <div class="reveal">
+      <h2>Contact us directly</h2>
+      <ul class="contact-list">
+        <li><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div><div><strong>Phone</strong><a href="tel:{{phoneHref}}">{{phone}}</a><br><span class="muted small">Weekdays 08:00–16:00</span></div></li>
+        <li><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg></div><div><strong>Email</strong><a href="mailto:{{email}}">{{email}}</a><br><span class="muted small">We usually reply within one working day</span></div></li>
+        <li><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><strong>Coverage</strong>Delivery, installation and service across Norway</div></li>
+        <li><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><div><strong>Existing customer – support</strong>Please give the machine's ID when you contact us, so we can help you faster.</div></li>
+      </ul>
+    </div>
+  </div>
+</section>

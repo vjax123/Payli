@@ -1,16 +1,17 @@
 # Payli – nettsted (payli.no)
 
-Statisk, SEO-optimalisert nettsted på norsk (bokmål) for Payli – salgsautomater med innebygd kortterminal.
+Statisk, SEO-optimalisert nettsted på norsk (bokmål) og engelsk for Payli – salgsautomater og smarte kjøleskap med innebygd kortterminal.
 
 ## Struktur
 
 ```
-src/pages/      Innholdet på hver side (meta-blokk + HTML)
-src/partials/   Felles header og footer
+src/pages/      Innholdet på hver side (meta-blokk + HTML), norsk
+src/pages/en/   Engelske sider (publiseres under /en/)
+src/partials/   Header og footer (header.html / header.en.html osv.)
 public/         Ferdig bygget nettsted – dette publiseres
-  assets/css    Stilark (Payli-profil: oransje #F75734 → blå #4E60F3, mørk #121116)
-  assets/js     Meny, animasjoner, kontaktskjema
-  assets/img    Logo (logo.svg, logo-hvit.svg, ikon.svg), illustrasjoner, OG-bilde
+  assets/css    Stilark (Payli-profil: oransje #F75734, mørk #121116)
+  assets/js     Meny, animasjoner, kontaktskjema, kalkulatorer
+  assets/img    Logo, maskinbilder (maskiner/), illustrasjoner, OG-bilde
 build.js        Bygger public/ fra src/ + sitemap.xml og robots.txt
 ```
 
@@ -27,14 +28,20 @@ Ingen avhengigheter, bare Node.js. Last opp innholdet i `public/` til et hvilket
 | URL | Innhold |
 |---|---|
 | `/` | Forside |
-| `/automater/` | Snacks-, drikke-, kombi-, kaffe-, matautomat og smart kjøleskap, sammenligning og guide |
+| `/automater/` | Hele maskinkatalogen (Cashback øverst), sammenligning og guide |
+| `/smart-kjoleskap/` | Smarte kjøleskap: svinn, sikkerhet, sporbarhet, kampanjer, konsepter, kalkulator, selvbetjeningskasse |
 | `/kortbetaling/` | Kortterminalen: kontaktløst, chip & PIN, SCA/PSD2, sikkerhet, spesifikasjon, FAQ |
-| `/losninger/` | Kjøp, leie og gratis plassering |
+| `/losninger/` | Kjøp, leie og partnerdrift, hvem gjør hva, kalkulator |
 | `/bransjer/` | Arbeidsplasser, treningssentre, skoler, hotell, helse, eiendom, idrettslag, offentlige steder |
 | `/om-oss/` | Om Payli |
 | `/vanlige-sporsmal/` | FAQ (genererer FAQPage-schema automatisk) |
 | `/kontakt/` | Tilbudsskjema |
 | `/personvern/` | Personvern og informasjonskapsler |
+
+## Språk
+
+Engelske sider ligger i `src/pages/en/` og publiseres under `/en/`. Koblingen mellom norsk og engelsk side
+(språkvelger og hreflang) styres av `ALT` i `build.js`. Ny side = legg den inn i `ALT`.
 
 ## Før lansering
 
