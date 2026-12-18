@@ -24,6 +24,11 @@ const SITE = {
   email: 'hei@payli.no',
 };
 
+// «Kommer snart»-landingsside på payli.no/ (src/pages/kommer-snart.html).
+// true  = landingssiden vises på /, den vanlige forsiden bygges til /forside/ (noindex) for forhåndsvisning.
+// false = vanlig forside på / igjen. Resten av nettstedet er uendret i begge tilfeller.
+const COMING_SOON = true;
+
 const root = __dirname;
 const pagesDir = path.join(root, 'src/pages');
 const partialsDir = path.join(root, 'src/partials');
@@ -112,6 +117,15 @@ for (const [lang, L] of Object.entries(LANGS)) {
     pages.push({ file, lang, meta, body });
   }
 }
+if (COMING_SOON) {
+  for (const p of pages) {
+    if (p.lang === 'nb' && p.meta.path === '/' && !p.meta.comingSoon) {
+      p.meta = { ...p.meta, path: '/forside/', noindex: true };
+    }
+  }
+} else {
+  for (let i = pages.length - 1; i >= 0; i--) if (pages[i].meta.comingSoon) pages.splice(i, 1);
+}
 const builtPaths = new Set(pages.map((p) => p.meta.path));
 const altOf = (lang, p) => {
   const a = lang === 'nb' ? ALT[p] : ALT_REV[p];
@@ -125,7 +139,7 @@ for (const { lang, meta, body } of pages) {
   const canonical = SITE.url + meta.path;
   const schemas = [makeOrg(L)];
   if (meta.path === L.homePath) schemas.push(makeWebsite(L));
-  const alt = altOf(lang, meta.path);
+  const alt = meta.comingSoon || meta.noindex ? null : altOf(lang, meta.path);
   const nbPath = lang === 'nb' ? meta.path : alt;
   const enPath = lang === 'en' ? meta.path : alt;
   const hreflang = alt
@@ -198,8 +212,9 @@ ${schemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</s
 
   const altUrl = alt || (lang === 'nb' ? '/en/' : '/');
   const vars = { ...SITE, year: String(new Date().getFullYear()), ...navVars, alt_url: altUrl };
-  const html =
-    head +
+  const html = meta.bare
+    ? head + fill(body, vars) + '\n</body>\n</html>\n'
+    : head +
     fill(L.header, vars) +
     `<main id="innehall">\n${fill(body, vars)}\n</main>\n` +
     fill(L.footer, vars) +

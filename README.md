@@ -38,6 +38,12 @@ Ingen avhengigheter, bare Node.js. Last opp innholdet i `public/` til et hvilket
 | `/kontakt/` | Tilbudsskjema |
 | `/personvern/` | Personvern og informasjonskapsler |
 
+## «Kommer snart»-side
+
+`COMING_SOON = true` øverst i `build.js` viser landingssiden `src/pages/kommer-snart.html` på payli.no/.
+Den vanlige forsiden bygges da til `/forside/` (noindex) for forhåndsvisning; alle andre sider er uendret.
+Sett `COMING_SOON = false` og kjør `node build.js` for å få tilbake den vanlige forsiden.
+
 ## Språk
 
 Engelske sider ligger i `src/pages/en/` og publiseres under `/en/`. Koblingen mellom norsk og engelsk side

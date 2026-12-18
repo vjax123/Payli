@@ -1,82 +1,82 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://payli.no/automater/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+  <url><loc>https://payli.no/automater/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="nb" href="https://payli.no/automater/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://payli.no/en/vending-machines/"/>
   </url>
-  <url><loc>https://payli.no/bransjer/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+  <url><loc>https://payli.no/bransjer/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="nb" href="https://payli.no/bransjer/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://payli.no/en/industries/"/>
   </url>
-  <url><loc>https://payli.no/</loc><lastmod>2026-12-15</lastmod><priority>1.0</priority>
+  <url><loc>https://payli.no/</loc><lastmod>2026-12-18</lastmod><priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="nb" href="https://payli.no/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://payli.no/en/"/>
   </url>
-  <url><loc>https://payli.no/kontakt/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+  <url><loc>https://payli.no/kontakt/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="nb" href="https://payli.no/kontakt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://payli.no/en/contact/"/>
   </url>
-  <url><loc>https://payli.no/kortbetaling/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+  <url><loc>https://payli.no/kortbetaling/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="nb" href="https://payli.no/kortbetaling/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://payli.no/en/card-payment/"/>
   </url>
-  <url><loc>https://payli.no/losninger/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+  <url><loc>https://payli.no/losninger/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="nb" href="https://payli.no/losninger/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://payli.no/en/solutions/"/>
   </url>
-  <url><loc>https://payli.no/om-oss/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority>
+  <url><loc>https://payli.no/om-oss/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="nb" href="https://payli.no/om-oss/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://payli.no/en/about/"/>
   </url>
-  <url><loc>https://payli.no/personvern/</loc><lastmod>2026-12-15</lastmod><priority>0.3</priority>
+  <url><loc>https://payli.no/personvern/</loc><lastmod>2026-12-18</lastmod><priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="nb" href="https://payli.no/personvern/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://payli.no/en/privacy/"/>
   </url>
-  <url><loc>https://payli.no/smart-kjoleskap/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+  <url><loc>https://payli.no/smart-kjoleskap/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="nb" href="https://payli.no/smart-kjoleskap/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://payli.no/en/smart-fridges/"/>
   </url>
-  <url><loc>https://payli.no/vanlige-sporsmal/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
+  <url><loc>https://payli.no/vanlige-sporsmal/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="nb" href="https://payli.no/vanlige-sporsmal/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://payli.no/en/faq/"/>
   </url>
-  <url><loc>https://payli.no/en/vending-machines/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority>
+  <url><loc>https://payli.no/en/vending-machines/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://payli.no/en/vending-machines/"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://payli.no/automater/"/>
   </url>
-  <url><loc>https://payli.no/en/industries/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority>
+  <url><loc>https://payli.no/en/industries/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://payli.no/en/industries/"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://payli.no/bransjer/"/>
   </url>
-  <url><loc>https://payli.no/en/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority>
+  <url><loc>https://payli.no/en/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://payli.no/en/"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://payli.no/"/>
   </url>
-  <url><loc>https://payli.no/en/contact/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority>
+  <url><loc>https://payli.no/en/contact/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://payli.no/en/contact/"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://payli.no/kontakt/"/>
   </url>
-  <url><loc>https://payli.no/en/card-payment/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority>
+  <url><loc>https://payli.no/en/card-payment/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://payli.no/en/card-payment/"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://payli.no/kortbetaling/"/>
   </url>
-  <url><loc>https://payli.no/en/solutions/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority>
+  <url><loc>https://payli.no/en/solutions/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://payli.no/en/solutions/"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://payli.no/losninger/"/>
   </url>
-  <url><loc>https://payli.no/en/about/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority>
+  <url><loc>https://payli.no/en/about/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://payli.no/en/about/"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://payli.no/om-oss/"/>
   </url>
-  <url><loc>https://payli.no/en/privacy/</loc><lastmod>2026-12-15</lastmod><priority>0.3</priority>
+  <url><loc>https://payli.no/en/privacy/</loc><lastmod>2026-12-18</lastmod><priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://payli.no/en/privacy/"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://payli.no/personvern/"/>
   </url>
-  <url><loc>https://payli.no/en/smart-fridges/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority>
+  <url><loc>https://payli.no/en/smart-fridges/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://payli.no/en/smart-fridges/"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://payli.no/smart-kjoleskap/"/>
   </url>
-  <url><loc>https://payli.no/en/faq/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority>
+  <url><loc>https://payli.no/en/faq/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://payli.no/en/faq/"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://payli.no/vanlige-sporsmal/"/>
   </url>
